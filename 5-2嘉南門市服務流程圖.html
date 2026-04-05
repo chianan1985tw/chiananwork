@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嘉南門市服務流程圖</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: #f5f0eb;
+    color: #333;
+    padding: 30px 20px 60px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #5a3825;
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #9c7b5e;
+    font-size: 14px;
+    margin-bottom: 36px;
+  }
+
+  /* ── 主流程容器 ── */
+  .flow-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* ── 單一步驟卡片 ── */
+  .step-block {
+    width: 100%;
+    max-width: 860px;
+    position: relative;
+  }
+
+  .step-card {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  }
+
+  /* 步驟標題列 */
+  .step-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+  }
+  .step-header:hover { filter: brightness(1.05); }
+
+  .step-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 18px; font-weight: 700;
+    color: #fff;
+    flex: 1;
+    letter-spacing: 1px;
+  }
+  .step-toggle {
+    font-size: 22px; color: rgba(255,255,255,0.8);
+    transition: transform 0.3s;
+  }
+  .step-toggle.open { transform: rotate(180deg); }
+
+  /* 步驟內容 */
+  .step-body {
+    display: none;
+    background: #fff;
+    padding: 20px 24px 24px;
+  }
+  .step-body.open { display: block; }
+
+  /* 子區塊 */
+  .sub-section {
+    margin-bottom: 20px;
+  }
+  .sub-title {
+    font-size: 14px; font-weight: 700;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  /* 條列事項 */
+  .items { list-style: none; padding: 0; }
+  .items li {
+    padding: 7px 10px 7px 28px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.7;
+    border-bottom: 1px solid #f0ebe5;
+  }
+  .items li:last-child { border-bottom: none; }
+  .items li::before {
+    content: "▸";
+    position: absolute; left: 8px; top: 8px;
+    font-size: 12px;
+  }
+
+  /* 警示事項（注意事項） */
+  .warning-box {
+    background: #fff8e1;
+    border-left: 4px solid #f9a825;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 12px;
+  }
+  .warning-box .w-title {
+    font-size: 13px; font-weight: 700;
+    color: #e65100;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .warning-box ul { list-style: none; padding: 0; }
+  .warning-box ul li {
+    font-size: 13px; line-height: 1.7;
+    padding: 4px 0 4px 18px;
+    position: relative;
+    border-bottom: 1px dashed #ffe082;
+  }
+  .warning-box ul li:last-child { border-bottom: none; }
+  .warning-box ul li::before {
+    content: "⚠";
+    position: absolute; left: 0; top: 4px;
+    font-size: 11px; color: #f9a825;
+  }
+
+  /* 重要提示（藍色） */
+  .tip-box {
+    background: #e3f2fd;
+    border-left: 4px solid #1e88e5;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 16px;
+    margin-top: 10px;
+    font-size: 13px; line-height: 1.7;
+  }
+  .tip-box strong { color: #1565c0; }
+
+  /* 腳本範例（對話框） */
+  .script-box {
+    background: #f3e5f5;
+    border-left: 4px solid #8e24aa;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 16px;
+    margin-top: 10px;
+    font-size: 13px; line-height: 1.8;
+    color: #4a148c;
+  }
+  .script-box .s-label {
+    font-weight: 700; color: #6a1b9a;
+    margin-bottom: 4px;
+  }
+
+  /* 箭頭連接 */
+  .arrow-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 0;
+    gap: 0;
+  }
+  .arrow-line {
+    width: 3px; height: 24px;
+    background: linear-gradient(to bottom, #a0786a, #c9a090);
+  }
+  .arrow-head {
+    width: 0; height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 14px solid #c9a090;
+  }
+
+  /* 色彩方案 */
+  .c1 .step-header { background: linear-gradient(135deg, #6d4c41, #8d6e63); }
+  .c1 .step-num { background: rgba(255,255,255,0.25); }
+  .c1 .sub-title { background: #6d4c41; }
+  .c1 .items li::before { color: #8d6e63; }
+
+  .c2 .step-header { background: linear-gradient(135deg, #2e7d32, #43a047); }
+  .c2 .sub-title { background: #2e7d32; }
+  .c2 .items li::before { color: #43a047; }
+
+  .c3 .step-header { background: linear-gradient(135deg, #1565c0, #1e88e5); }
+  .c3 .sub-title { background: #1565c0; }
+  .c3 .items li::before { color: #1e88e5; }
+
+  .c4 .step-header { background: linear-gradient(135deg, #6a1b9a, #8e24aa); }
+  .c4 .sub-title { background: #6a1b9a; }
+  .c4 .items li::before { color: #8e24aa; }
+
+  .c5 .step-header { background: linear-gradient(135deg, #bf360c, #e64a19); }
+  .c5 .sub-title { background: #bf360c; }
+  .c5 .items li::before { color: #e64a19; }
+
+  .c6 .step-header { background: linear-gradient(135deg, #00695c, #00897b); }
+  .c6 .sub-title { background: #00695c; }
+  .c6 .items li::before { color: #00897b; }
+
+  .c7 .step-header { background: linear-gradient(135deg, #4527a0, #5e35b1); }
+  .c7 .sub-title { background: #4527a0; }
+  .c7 .items li::before { color: #5e35b1; }
+
+  .c8 .step-header { background: linear-gradient(135deg, #37474f, #546e7a); }
+  .c8 .sub-title { background: #37474f; }
+  .c8 .items li::before { color: #546e7a; }
+
+  /* 二欄並排 */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+  }
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* 流程總覽橫條 */
+  .overview {
+    max-width: 860px;
+    width: 100%;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    padding: 18px 22px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .ov-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 80px;
+  }
+  .ov-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+  .ov-label {
+    font-size: 12px; color: #555;
+    text-align: center; line-height: 1.4;
+  }
+  .ov-arrow {
+    font-size: 22px; color: #c9a090;
+    flex-shrink: 0;
+    padding: 0 4px;
+    margin-bottom: 20px;
+  }
+
+  .expand-all-btn {
+    display: block;
+    margin: 0 auto 24px;
+    padding: 8px 28px;
+    background: #6d4c41;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+  .expand-all-btn:hover { background: #4e342e; }
+
+  .badge-important {
+    display: inline-block;
+    background: #e53935;
+    color: #fff;
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed #d7c5b5;
+    margin: 14px 0;
+  }
+
+  /* 電話分配區 */
+  .phone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  @media (max-width: 600px) { .phone-grid { grid-template-columns: 1fr; } }
+  .phone-card {
+    background: #f9f5ff;
+    border: 1px solid #ce93d8;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .phone-card h4 {
+    font-size: 13px; font-weight: 700;
+    color: #6a1b9a;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🙏 嘉南門市服務流程圖</h1>
+<p class="subtitle">服務流程作法及各執行事項完整說明</p>
+
+<!-- 流程總覽 -->
+<div style="display:flex;justify-content:center;">
+  <div class="overview">
+    <div class="ov-step">
+      <div class="ov-num" style="background:#6d4c41;">1</div>
+      <div class="ov-label">迎接<br>詢問需求</div>
+    </div>
+    <div class="ov-arrow">›</div>
+    <div class="ov-step">
+      <div class="ov-num" style="background:#2e7d32;">2</div>
+      <div class="ov-label">報價</div>
+    </div>
+    <div class="ov-arrow">›</div>
+    <div class="ov-step">
+      <div class="ov-num" style="background:#1565c0;">3</div>
+      <div class="ov-label">客戶<br>銷售服務</div>
+    </div>
+    <div class="ov-arrow">›</div>
+    <div class="ov-step">
+      <div class="ov-num" style="background:#6a1b9a;">4</div>
+      <div class="ov-label">備貨<br>包裝</div>
+    </div>
+    <div class="ov-arrow">›</div>
+    <div class="ov-step">
+      <div class="ov-num" style="background:#bf360c;">5</div>
+      <div class="ov-label">結帳</div>
+    </div>
+    <div class="ov-arrow">›</div>
+    <div class="ov-step">
+      <div class="ov-num" style="background:#00695c;">6</div>
+      <div class="ov-label">送客</div>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;justify-content:center;">
+  <button class="expand-all-btn" onclick="toggleAll()">▼ 展開全部流程</button>
+</div>
+
+<div class="flow-wrapper">
+
+  <!-- ────────────── STEP 1 ────────────── -->
+  <div class="step-block c1">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-num">1</div>
+        <div class="step-title">迎接客戶、詢問需求</div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#6d4c41;">📌 基本問好守則</span>
+          <ul class="items">
+            <li>客人進門時，離門邊<strong>最近的銷售人員</strong>必須主動問好，其他同事也須跟著問好。</li>
+            <li>問好標準動作：<strong>面帶笑容 → 眼睛看著顧客 → 說「阿彌陀佛」</strong>，不能只開口而沒有抬頭看客人。</li>
+            <li>若有排班制度，依順序到 001 櫃台 STAND BY。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#6d4c41;">🗣 主動詢問流程</span>
+          <ul class="items">
+            <li><strong>主動詢問客人需要什麼服務？</strong>→ 馬上帶客人到所需商品區域介紹。</li>
+            <li>再詢問商品<strong>用途</strong>（自用？送人？）→ 了解客人真正需求。</li>
+            <li>介紹商品時思考是否有<strong>更適合的解決方案</strong>。</li>
+            <li>若客人要自己慢慢逛：告知「有需要再告知我們」，保持適當距離並<strong>隨時注意客人動態</strong>，切勿轉身只顧自己的事。</li>
+            <li>若客人指名找某位同事：先請客人逛，再去通知該同事。若同事在忙，<strong>該同事必須先來打招呼</strong>，告知客人狀況，詢問是否願意等待或轉介他人（<strong>轉介前須取得客人同意</strong>）。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#8d6e63;">🏬 客人需要二樓商品時</span>
+          <ul class="items">
+            <li>客人想上二樓前，<strong>先確認二樓是否有同事 STAND BY</strong>。有則讓客人直接上去；沒有則<strong>親自帶上二樓</strong>，並告知一樓同事。</li>
+            <li>所有同事需<strong>隨時掌握二樓人員與客人狀況</strong>，互相提醒，切勿讓客人獨自上去卻沒有人服務。</li>
+            <li>二樓服務完畢客人要下來結帳時，<strong>務必先打電話通知一樓</strong>，告知開哪位服務人員的編號。</li>
+            <li>電話客人詢問二樓商品（服裝、鞋子）：確認二樓有無人員 → 有人則轉接；<strong>無人則在電話保留後，請一樓門市上二樓處理，並事先告知門市人員客戶需求，避免客人重複說明。</strong></li>
+            <li>若二樓需要支援，打內線到一樓告知。</li>
+          </ul>
+        </div>
+
+        <div class="warning-box">
+          <div class="w-title">⚠ 注意事項</div>
+          <ul>
+            <li>客人一進門應放下手邊工作，先問好再收拾，<strong>主動上前服務，不讓客人尋找門市人員</strong>。</li>
+            <li>樓面主管需隨時注意門市人員是否有前去服務，<strong>調配人力，確保每位客人都有人服務</strong>。</li>
+            <li>顧客詢問二樓或洗手間方向：若有空需<strong>直接帶客人到定位</strong>；若無空，務必配合<strong>手指指示方向</strong>，確認客人了解後才離開。</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ────────────── STEP 2 ────────────── -->
+  <div class="step-block c2">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-num">2</div>
+        <div class="step-title">報價 <span class="badge-important">重要</span></div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#2e7d32;">💰 基本報價流程</span>
+          <ul class="items">
+            <li>詢問前先問：「<strong>請問有會員嗎？</strong>」→ 確認代號與會員等級後再報價。</li>
+            <li>對價格印象不清楚時，<strong>務必先刷條碼確認</strong>後再跟客人報價。</li>
+            <li>報價時（尤其是批發價）請<strong>音量放小</strong>，或用計算機說明，避免不必要的誤會。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#2e7d32;">🧾 會員資料核對流程</span>
+
+          <div class="tip-box">
+            <strong>一般客戶（客戶代號為一般客）：</strong>只需核對基本資料（姓名＋電話其中一項相互確認）後即可使用，<strong>不需要電話核對</strong>。鼓勵一般客多介紹朋友來購買。
+          </div>
+
+          <ul class="items" style="margin-top:10px;">
+            <li><strong>批發商</strong>：一定要請客人電話通知該批發商，<strong>確認是否為代買</strong>，批發商必定要確認！</li>
+            <li><strong>師父 / 道場代號</strong>：先查詢備註欄，確認是否設定有採購人或代買人，核對代買人姓名。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#388e3c;">📞 師父代號確認完整流程</span>
+          <div class="script-box">
+            <div class="s-label">📋 服務人員說法（重要）：</div>
+            「師兄（姐）不好意思，<strong>因為有很多師父反應他們的會員資料多了很多不是他們購買的明細，因此請我們幫忙過濾。為了保障師父的權益（這句一定要說）</strong>，因此可能需要麻煩師兄（姐）撥打電話與師父確認，以方便核對資料。」
+          </div>
+          <ul class="items" style="margin-top:10px;">
+            <li>請客人使用<strong>公司電話</strong>打給師父。</li>
+            <li>師父不方便接聽：<strong>只要有打電話就視為正確</strong>，再進一步確認師父其他資料（如地址），並告知客人下次購買前請師父先來電告知。</li>
+            <li>師父接聽時說明：「師父阿彌陀佛，我們這邊是嘉南佛教文物，您的弟子 OOO 前來購佛教用品，並說明要使用您的資料，請問是否同意讓 OOO 師兄（姐）使用？」</li>
+          </ul>
+          <div class="script-box" style="margin-top:10px;">
+            <div class="s-label">📋 結帳完後送客時，再次告知客人：</div>
+            「師兄（姐）不好意思，造成你的困擾（<strong>千萬不能說「給師兄（姐）方便」</strong>），麻煩師兄（姐）下次購買時，可以先請師父撥電話過來告知，這樣才不會要臨時打電話做確認。」
+          </div>
+          <ul class="items" style="margin-top:10px;">
+            <li>無法完成認證時：建議客人<strong>自己集點成為會員</strong>，享有折扣且不需每次麻煩師父，自己有記錄也方便查詢。</li>
+            <li>若常常幫師父採購：建議<strong>請師父登記代買人</strong>，一個帳號最多可登記兩個採買人。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#558b2f;">💬 應對客人反彈（重要話術）</span>
+          <div class="script-box">
+            「是呀，其實我們也不想這樣作，這樣作第一對客人造成困擾，第二我們會比較麻煩，但是沒有辦法阿，因為很多師父要求的，而且這樣對客人對你們才會有保障，<strong>我相信師兄你一定也不希望你的資料讓別人亂用吧。</strong>」
+          </div>
+        </div>
+
+        <div class="warning-box">
+          <div class="w-title">⚠ 注意事項</div>
+          <ul>
+            <li>若客人有抱怨情緒，務必<strong>好好安撫</strong>，切勿讓客人帶著不好的體驗離開。</li>
+            <li>門市主管若發現同仁沒有確實執行或造成客人不愉快，<strong>請立即上前接手處理</strong>，並對該同仁做進一步說明與教育訓練。</li>
+            <li>千萬<strong>不能只要求客人打電話給師父確認，卻不說明原因</strong>。</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ────────────── STEP 3 ────────────── -->
+  <div class="step-block c3">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-num">3</div>
+        <div class="step-title">客戶銷售服務</div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#1565c0;">🛒 賣場服務基本原則</span>
+          <ul class="items">
+            <li>在門市其他地方遇到客人，也請<strong>主動打招呼</strong>；若客人旁邊沒有同事，主動詢問是否已有人服務。</li>
+            <li>看到客人手上已有選購商品，<strong>主動拿籃子</strong>給客人方便選購。</li>
+            <li>客人拿取易碎或多合一商品時，<strong>主動前去幫忙</strong>或提醒小心。</li>
+            <li>服務客人或站在賣場時，<strong>切勿雙手放背後或交叉胸前</strong>。</li>
+            <li>與顧客談話時<strong>雙眼目視顧客</strong>，切勿分心。</li>
+            <li>上班時間<strong>盡量不接私人電話</strong>；如需接聽，長話短說。</li>
+            <li><strong>服務客人時嚴禁使用手機</strong>；若有急事須先取得客人諒解。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#1976d2;">🔄 交接守則</span>
+          <ul class="items">
+            <li>原則上服務客人<strong>必須由同一人負責到底</strong>，非重要事項切勿交接。</li>
+            <li>若必須交接，需告知交接人員：客人屬性（批發/零售）、所需商品、目前進度、注意事項。</li>
+            <li>需向客人告知有要事需離開，<strong>介紹交接人員並向客人道歉</strong>後再離開。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#0288d1;">🤝 客戶服務支援辦法</span>
+          <ul class="items">
+            <li>客人有指定服務人員：以<strong>該服務人員為主</strong>。</li>
+            <li>無指定：以<strong>第一個前去接觸的同事</strong>為主要服務人員。</li>
+            <li>同事需要支援時，其他同事<strong>主動前去幫忙</strong>；支援項目為：備貨、包裝、點貨、從旁協助，<strong>客戶服務仍交由主要服務同事</strong>，切勿喧賓奪主。</li>
+            <li>若有其他同事重複服務到同一組客人，<strong>原服務人員務必主動告知</strong>，避免人力浪費。</li>
+            <li>同批多人客人：主要同事服務時，其他同伴可先備好貨等待一起結帳；若同伴在閒逛，請主要服務人員<strong>主動請其他同仁前去服務</strong>。</li>
+          </ul>
+          <div class="tip-box">
+            <strong>結帳技巧：</strong>可銷售人員 KEY 原本客戶名，再額外用<strong>公用產品代號 KEY 上實際服務人員</strong>，以便事後客戶有疑問時找到正確的服務人員。
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ────────────── STEP 4 ────────────── -->
+  <div class="step-block c4">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-num">4</div>
+        <div class="step-title">備貨包裝</div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#6a1b9a;">📦 備貨流程</span>
+          <ul class="items">
+            <li><strong>養成讓客人一次說完所需物品後，再統一至地下室或庫存處備貨</strong>，避免上下樓梯太過頻繁，造成體力及膝蓋負擔。</li>
+            <li>離開去備貨前，<strong>交待手邊沒有客戶的同事幫忙服務客人</strong>，切勿讓客人單獨閒逛（可順便介紹新品）。</li>
+            <li>若拿取商品需較長時間，<strong>事先告知客人</strong>讓客人有心理準備。</li>
+            <li>若需客人久候，可<strong>先請客人入坐並倒一杯水</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#7b1fa2;">🔍 商品確認與包裝</span>
+          <ul class="items">
+            <li>易碎商品請銷售同仁<strong>再次提醒包裝要小心</strong>。</li>
+            <li><strong>易碎商品務必讓客戶檢查</strong>，確認商品完整後才能交給客人，避免客人回家才發現瑕疵。</li>
+            <li>若商品有貼 <strong>QCPASS 貼紙</strong>（代表倉庫人員已完成 QC），就不需要再給客人檢查。</li>
+            <li>全部商品備齊後，<strong>務必與客人逐一核對</strong>，確認所購買的商品都已放入包裝。</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ────────────── STEP 5 ────────────── -->
+  <div class="step-block c5">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-num">5</div>
+        <div class="step-title">結帳 <span class="badge-important">重要</span></div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#bf360c;">🖥 結帳櫃台分配</span>
+          <div class="two-col">
+            <div>
+              <div class="tip-box" style="background:#fff3e0; border-left-color:#ef6c00;">
+                <strong>001、002 結帳：</strong><br>直接印銷貨單；發票需額外開，適合師父道場購買較多的情況。收款完拿錢到櫃台，撕銷貨單後單獨開發票，再將所有單據、找錢一起給師父。
+              </div>
+            </div>
+            <div>
+              <div class="tip-box" style="background:#fff3e0; border-left-color:#ef6c00;">
+                <strong>003 結帳：</strong><br>可直接列印發票，發票有銷貨明細。一般客或師父購買單純者，直接到 003 結帳，發票自動掛鉤銷貨單，不需額外抄寫發票號碼。
+              </div>
+            </div>
+          </div>
+          <ul class="items" style="margin-top:12px;">
+            <li>無論在哪裡結帳，<strong>都要維持一條龍服務</strong>：服務 → KEY 單 → 結帳 → 包裝 → 送客到門口，由同一位門市人員完成。</li>
+            <li>若真的很忙無法全程陪同，也要帶到 003 後跟客人和同事說明，<strong>必須取得客人的理解才能離開</strong>。</li>
+            <li>在 001、002 結帳時，務必完成<strong>代客人收錢 → 到櫃台找零撕銷貨單 → 一起拿回給客人</strong>，切勿請客人自己拿錢到櫃台繳錢。</li>
+            <li>若 003 已有同事在結帳，<strong>依序等候，告知客人請稍候</strong>，切勿直接進入櫃台自己結帳。</li>
+            <li>一般客人消費（除非幫師父道場採購），<strong>不需要詢問統編</strong>，以加速結帳流程。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#c62828;">💳 結帳標準動作</span>
+          <ul class="items">
+            <li>結帳時先詢問客人是否有會員，確認客戶屬性。</li>
+            <li>詢問：「<strong>請問付現還是刷卡，是否需要打統編？</strong>」</li>
+            <li>付現時：<strong>將錢盤交至客人前，告知應付金額</strong>；待客人將錢放上錢盤，再拿至櫃台收銀。</li>
+            <li>務必在<strong>客人面前點清金額</strong>並說出：「收您 OOO，請稍待。」</li>
+            <li>收銀人員將<strong>零錢和單據放至錢盤</strong>，雙手將錢盤交至客人面前，並告知所找金額，等待客人點收。</li>
+            <li>結帳完畢：<strong>幫客人將商品裝袋</strong>，留意客人是否記得拿走所有物品。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#d32f2f;">📝 服務人員代號記錄</span>
+          <ul class="items">
+            <li>誰服務的客人，結帳時<strong>輸入該同事的會員代號</strong>，方便事後追查。</li>
+            <li>客人直接從二樓下來結帳：二樓服務同事必須<strong>先電話通知</strong>，開單時輸入該同事代號。</li>
+            <li>多名顧客由 B、C 協助服務時：B 和 C 服務的顧客在銷貨單上用<strong>公用產品代號 KEY 上 B 和 C</strong>。</li>
+            <li>引導客戶到櫃台後，<strong>切勿將客人丟給櫃台人員</strong>，需負起責任把客戶服務完。</li>
+          </ul>
+        </div>
+
+        <div class="warning-box">
+          <div class="w-title">⚠ 結帳重要注意事項</div>
+          <ul>
+            <li>結束服務時<strong>務必告知客人自己的名字</strong>，讓客人知道後續應該找誰。</li>
+            <li><strong>最後遞上名片、自我介紹</strong>，邀請客人下次再來，也可以歡迎客人沒事來聊天。</li>
+            <li>可以直接<strong>邀請客人加 LINE</strong>，創造更專屬的優質服務。</li>
+            <li>客人等待結帳時，利用機會介紹公司舉辦的各項活動，若有興趣再留資料。</li>
+            <li>針對散客：不可放任，<strong>銷售人員要確實把商品和找錢交至顧客</strong>（散客日後可能成為主顧客）。</li>
+            <li>櫃檯人員電話中，勿找其結帳（除非一般客且品項少、不需 KEY 公用條碼者）。</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ────────────── STEP 6 ────────────── -->
+  <div class="step-block c6">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-num">6</div>
+        <div class="step-title">送客</div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#00695c;">🚪 送客標準動作</span>
+          <ul class="items">
+            <li>結帳完請務必<strong>把客人送至門口</strong>，再次道謝，目送客人離開。</li>
+            <li>幫客人注意<strong>隨身物品是否帶齊</strong>（下雨天帶傘、眼鏡、包包等）。</li>
+            <li>其他門市人員見到客人要離開，<strong>也要主動跟客人道謝</strong>。</li>
+            <li>若客人購買商品較多或較重，<strong>幫客人搬運至其交通工具</strong>。</li>
+            <li>客人離開後，<strong>檢視並整理樓面</strong>（商品、工具、包裝物歸位）後再去執行其他事務。</li>
+          </ul>
+        </div>
+
+        <div class="tip-box">
+          <strong>送客後：</strong>若是自己的主顧客，可馬上記錄於<strong>主顧客會員表單</strong>，以持續經營關係。
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────── 附加：電話/網路/LINE ────────────── -->
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <div class="step-block c7">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-num">📞</div>
+        <div class="step-title">電話・網路・LINE 客戶分配</div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#4527a0;">📵 接聽電話基本禮儀</span>
+          <div class="phone-grid">
+            <div class="phone-card">
+              <h4>接聽時機</h4>
+              <ul class="items">
+                <li>電話響兩聲內接起（超過四聲表示在忙，請其他同仁支援）。</li>
+                <li>接起時說：「<strong>嘉南您好，阿彌陀佛</strong>」</li>
+                <li>接內線：拿起話筒按「<strong>＊</strong>」鍵。</li>
+                <li>接外線：拿起話筒按閃「<strong>綠色</strong>」線。</li>
+              </ul>
+            </div>
+            <div class="phone-card">
+              <h4>轉接原則</h4>
+              <ul class="items">
+                <li>先問清楚客人需求，確認是否能直接幫忙處理，<strong>不能處理再轉接正確單位</strong>，切勿隨便或多次轉接。</li>
+                <li>轉接前須先告知客人需求給接手同事，讓同事<strong>直接服務客人，不要讓客人再重覆說明</strong>。</li>
+                <li>若為廣告來電，可先過濾或請留資料回報主管，<strong>勿在賣場大聲呼喊廠商名</strong>。</li>
+              </ul>
+            </div>
+            <div class="phone-card">
+              <h4>找忙碌中的同仁</h4>
+              <ul class="items">
+                <li>先告知對方「請稍待，我馬上請 XXX 接電話」，按保留後轉接。</li>
+                <li>或先問客人「大名、電話、詢問事項」，告知同仁 A 決定是否接；若 A 無法接，<strong>留下客人資料由 A 回電</strong>。</li>
+              </ul>
+            </div>
+            <div class="phone-card">
+              <h4>找放假中的同仁</h4>
+              <ul class="items">
+                <li>代 A 記錄客人需求及留言。若能即時處理，詢問客人是否需要先幫忙服務，處理後<strong>隔日告知同仁 A 進度</strong>。</li>
+                <li>切勿只說「A 不在」然後直接掛電話。</li>
+              </ul>
+            </div>
+          </div>
+          <ul class="items" style="margin-top:12px;">
+            <li>需花時間調查時：說「對不起，X 時左右我再跟你聯絡好嗎。」並<strong>主動聯繫客人</strong>。</li>
+            <li>留言記錄掌握 <strong>5W1H</strong>：何時、何地、何人、何事、為何、多少。人名、電話、數字<strong>必須重複一次確認</strong>。</li>
+            <li>聽清楚事項後答「好，是的」並<strong>重複說明一次</strong>確認無誤。</li>
+            <li>掛電話時要<strong>等對方掛斷後再行掛斷</strong>。</li>
+            <li>結束通話時，<strong>務必主動告知客人服務人員名稱</strong>。</li>
+            <li>接聽電話前先詢問是<strong>師父還是在家眾</strong>，避免最後稱呼錯誤。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#512da8;">🌐 來電 / 網路客戶服務分配</span>
+          <ul class="items">
+            <li>櫃台接到電話或網路詢問時，先了解客戶需求，再<strong>依現場上班人員輪流分配</strong>轉介至門市人員（若該同事正在服務客人，輪到下一次機會）。</li>
+            <li>LINE 轉介的客人<strong>不計入服務次數</strong>。</li>
+            <li>客人服務以<strong>門市人員為主</strong>，切勿將客人再轉回櫃台或官方 LINE，門市同仁需把客人服務好，創造回購主顧客。</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────── 附加：其他注意事項 ────────────── -->
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <div class="step-block c8">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-num">📋</div>
+        <div class="step-title">其他應注意事項</div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+        <ul class="items">
+          <li>服務人員要離開一樓或離開公司，<strong>務必告知當時樓面的管理人員</strong>，方便掌握人數。</li>
+          <li>服務客人完畢，<strong>養成將所有相關工具、移動的商品、包裝物歸位，整理好樓面後再執行下一件事</strong>的習慣。</li>
+          <li>送客完如果是自己的主顧客，可馬上記錄於<strong>主顧客會員表單</strong>，以持續經營。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end flow-wrapper -->
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.step-toggle');
+  const isOpen = body.classList.toggle('open');
+  icon.classList.toggle('open', isOpen);
+}
+
+let allOpen = false;
+function toggleAll() {
+  allOpen = !allOpen;
+  document.querySelectorAll('.step-body').forEach(b => b.classList.toggle('open', allOpen));
+  document.querySelectorAll('.step-toggle').forEach(i => i.classList.toggle('open', allOpen));
+  document.querySelector('.expand-all-btn').textContent = allOpen ? '▲ 收合全部流程' : '▼ 展開全部流程';
+}
+
+// 預設展開第一步
+document.querySelector('.step-body').classList.add('open');
+document.querySelector('.step-toggle').classList.add('open');
+</script>
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>門市人員基本作法要求及銷售流程服務說明</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: #faf7f2;
+    color: #2d2d2d;
+    padding: 30px 20px 80px;
+  }
+
+  /* ── 標題 ── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .page-header h1 {
+    font-size: 24px;
+    color: #4a2c0a;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .page-header .sub {
+    font-size: 13px;
+    color: #9e7c50;
+  }
+
+  /* ── 銷售人員成長階段 ── */
+  .growth-section {
+    max-width: 860px;
+    margin: 0 auto 36px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+    overflow: hidden;
+  }
+  .growth-header {
+    background: linear-gradient(135deg, #7b4f1e, #c47f35);
+    padding: 14px 22px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .growth-header h2 { font-size: 17px; color: #fff; letter-spacing: 1px; }
+  .growth-body { padding: 20px 24px; }
+  .stages {
+    display: flex;
+    gap: 0;
+    justify-content: space-between;
+    position: relative;
+    padding: 10px 0 6px;
+  }
+  .stages::before {
+    content: "";
+    position: absolute;
+    top: 26px; left: 40px; right: 40px;
+    height: 3px;
+    background: linear-gradient(to right, #c47f35, #e8a84a, #4caf50);
+    z-index: 0;
+  }
+  .stage-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .stage-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .stage-label {
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+    color: #555;
+    max-width: 80px;
+  }
+  /* 顏色漸層 */
+  .s1 { background: #d4843a; }
+  .s2 { background: #c0943e; }
+  .s3 { background: #a09940; }
+  .s4 { background: #7aab43; }
+  .s5 { background: #4caf50; }
+  .s6 { background: #2e7d32; }
+
+  /* ── 主流程包裝 ── */
+  .flow-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── 流程卡片 ── */
+  .step-block { width: 100%; }
+
+  .step-card {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.11);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+  }
+  .step-header:hover { filter: brightness(1.06); }
+
+  .step-icon {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.28);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .step-label { flex: 1; }
+  .step-label .num {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .step-label .title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .step-toggle {
+    font-size: 22px;
+    color: rgba(255,255,255,0.8);
+    transition: transform 0.3s;
+  }
+  .step-toggle.open { transform: rotate(180deg); }
+
+  .step-body {
+    display: none;
+    background: #fff;
+    padding: 20px 24px 26px;
+  }
+  .step-body.open { display: block; }
+
+  /* 色彩 */
+  .c1 .step-header { background: linear-gradient(135deg, #5d4037, #8d6e63); }
+  .c2 .step-header { background: linear-gradient(135deg, #e65100, #ff8f00); }
+  .c3 .step-header { background: linear-gradient(135deg, #1b5e20, #43a047); }
+  .c4 .step-header { background: linear-gradient(135deg, #0d47a1, #1976d2); }
+  .c5 .step-header { background: linear-gradient(135deg, #4a148c, #8e24aa); }
+  .c6 .step-header { background: linear-gradient(135deg, #880e4f, #c2185b); }
+  .c7 .step-header { background: linear-gradient(135deg, #37474f, #546e7a); }
+
+  /* 子區塊 */
+  .sub-section { margin-bottom: 20px; }
+  .sub-section:last-child { margin-bottom: 0; }
+
+  .sub-title {
+    font-size: 13px; font-weight: 700;
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  /* 條列 */
+  .items { list-style: none; padding: 0; }
+  .items li {
+    padding: 7px 10px 7px 26px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.75;
+    border-bottom: 1px solid #f2ece5;
+  }
+  .items li:last-child { border-bottom: none; }
+  .items li::before {
+    content: "▸";
+    position: absolute; left: 8px; top: 9px;
+    font-size: 11px;
+    color: #bbb;
+  }
+  .items li strong { color: #b5460a; }
+
+  /* 重點提示 */
+  .highlight-box {
+    background: #fff8e1;
+    border-left: 4px solid #ffb300;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .highlight-box .h-title {
+    font-weight: 700;
+    color: #e65100;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  /* 警示 */
+  .warn-box {
+    background: #fce4ec;
+    border-left: 4px solid #e91e63;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .warn-box .w-title {
+    font-weight: 700;
+    color: #880e4f;
+    margin-bottom: 6px;
+  }
+
+  /* 綠色提示 */
+  .green-box {
+    background: #e8f5e9;
+    border-left: 4px solid #43a047;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .green-box .g-title {
+    font-weight: 700;
+    color: #1b5e20;
+    margin-bottom: 6px;
+  }
+
+  /* 藍色提示 */
+  .blue-box {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* 箭頭 */
+  .arrow-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px 0;
+  }
+  .arrow-line { width: 3px; height: 22px; background: linear-gradient(to bottom, #c47f35, #e8a84a); }
+  .arrow-head { width:0; height:0; border-left:10px solid transparent; border-right:10px solid transparent; border-top:13px solid #e8a84a; }
+
+  /* 問題應對區 */
+  .qa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  @media(max-width:580px){ .qa-grid { grid-template-columns: 1fr; } }
+
+  .qa-card {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .qa-q {
+    background: #37474f;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 14px;
+    line-height: 1.5;
+  }
+  .qa-a {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #444;
+  }
+
+  /* 展開按鈕 */
+  .ctrl-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .ctrl-btn {
+    padding: 8px 28px;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .btn-expand { background: #7b4f1e; color: #fff; }
+  .btn-expand:hover { background: #5d3a14; }
+  .btn-collapse { background: #e8e0d8; color: #555; }
+  .btn-collapse:hover { background: #d4c9bc; }
+
+  /* 流程總覽 */
+  .overview-bar {
+    max-width: 860px;
+    margin: 0 auto 28px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.09);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .ov-item {
+    display: flex; flex-direction: column; align-items: center;
+    flex: 1; min-width: 70px;
+  }
+  .ov-dot {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; color: #fff;
+    margin-bottom: 6px;
+  }
+  .ov-txt { font-size: 11px; color: #666; text-align: center; line-height: 1.4; }
+  .ov-arr { font-size: 20px; color: #e8a84a; flex-shrink: 0; padding: 0 2px; margin-bottom: 18px; }
+
+  .badge { display: inline-block; background: #e53935; color: #fff; font-size: 10px; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+
+  hr.divider { border: none; border-top: 1px dashed #e0d5c8; margin: 16px 0; }
+
+  /* 兩欄 */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  @media(max-width:580px){ .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>🏪 門市人員基本作法要求及銷售流程服務說明</h1>
+  <p class="sub">5-3 嘉南門市 銷售流程完整指引</p>
+</div>
+
+<!-- 銷售人員成長階段 -->
+<div style="max-width:860px;margin:0 auto 28px;">
+  <div class="growth-section">
+    <div class="growth-header">
+      <h2>📈 銷售人員的六大成長階段</h2>
+    </div>
+    <div class="growth-body">
+      <div class="stages">
+        <div class="stage-item">
+          <div class="stage-dot s1">1</div>
+          <div class="stage-label">確實執行<br>各項工作流程</div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-dot s2">2</div>
+          <div class="stage-label">了解產品知識<br>能正確解說</div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-dot s3">3</div>
+          <div class="stage-label">主動積極<br>推薦商品</div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-dot s4">4</div>
+          <div class="stage-label">處理各種狀況<br>獨立解決問題</div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-dot s5">5</div>
+          <div class="stage-label">認識客人<br>主動關心</div>
+        </div>
+        <div class="stage-item">
+          <div class="stage-dot s6">6</div>
+          <div class="stage-label">建立主顧客<br>創造後續銷售</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 流程總覽 -->
+<div class="overview-bar">
+  <div class="ov-item">
+    <div class="ov-dot" style="background:#7b4f1e;">一</div>
+    <div class="ov-txt">了解需求</div>
+  </div>
+  <div class="ov-arr">›</div>
+  <div class="ov-item">
+    <div class="ov-dot" style="background:#e65100;">二</div>
+    <div class="ov-txt">擴大需求</div>
+  </div>
+  <div class="ov-arr">›</div>
+  <div class="ov-item">
+    <div class="ov-dot" style="background:#1b5e20;">三</div>
+    <div class="ov-txt">成交</div>
+  </div>
+  <div class="ov-arr">›</div>
+  <div class="ov-item">
+    <div class="ov-dot" style="background:#0d47a1;">四</div>
+    <div class="ov-txt">記錄</div>
+  </div>
+  <div class="ov-arr">›</div>
+  <div class="ov-item">
+    <div class="ov-dot" style="background:#4a148c;">五</div>
+    <div class="ov-txt">後續<br>經營</div>
+  </div>
+</div>
+
+<div class="ctrl-bar">
+  <button class="ctrl-btn btn-expand" onclick="expandAll()">▼ 展開全部</button>
+  <button class="ctrl-btn btn-collapse" onclick="collapseAll()">▲ 收合全部</button>
+</div>
+
+<div class="flow-wrapper">
+
+  <!-- ──────── STEP 1 了解需求 ──────── -->
+  <div class="step-block c1">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-icon">😊</div>
+        <div class="step-label">
+          <div class="num">STEP 01</div>
+          <div class="title">了解需求</div>
+        </div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body open">
+
+        <!-- 進門 -->
+        <div class="sub-section">
+          <span class="sub-title" style="background:#7b4f1e;">🚪 進門迎接</span>
+          <ul class="items">
+            <li><strong>員工的笑容是建立顧客滿意的第一要件</strong>，看到客人請主動「阿彌陀佛」「謝謝」。</li>
+            <li>顧客進門時，<strong>離大門最近之員工務必先跟顧客打招呼</strong>，切勿只顧忙自己的事情而忽略了顧客。</li>
+          </ul>
+          <div class="highlight-box">
+            <div class="h-title">💡 貼心服務加分</div>
+            客人進門可以<strong>奉茶</strong>；若客人手上有提東西，可以先請客人將東西放置公司角落，讓客人能夠輕鬆選購；若看到客人手上有挑選產品，可以先拿個<strong>手提籃</strong>讓客人放置。
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- 介紹自己 -->
+        <div class="sub-section">
+          <span class="sub-title" style="background:#8d6e63;">🙋 介紹自己・建立連結</span>
+          <ul class="items">
+            <li>尋找機會跟客人互動，服務時可以先<strong>主動詢問客戶的姓名</strong>，用來稱呼客戶，拉近彼此距離。</li>
+            <li>服務過程中或送客時，<strong>務必主動告知自己的名字，並主動遞上名片</strong>，讓客人知道以後有問題要找誰。</li>
+            <li>去找機會思考如何多跟客人互動，<strong>建立長期關係</strong>。</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <!-- 了解需求 -->
+        <div class="sub-section">
+          <span class="sub-title" style="background:#6d4c41;">🔍 了解需求</span>
+          <ul class="items">
+            <li>若客人在某件商品前<strong>停留注意很久</strong>，代表有興趣或有疑問，服務人員可主動前去詢問是否需要幫忙介紹。</li>
+            <li><strong>先了解客人的需求，再來談產品，再來談解決方案。</strong></li>
+            <li>了解客人的購買條件，做決策的條件。</li>
+          </ul>
+          <div class="warn-box">
+            <div class="w-title">⚠ 重要——商品沒有時的正確應對</div>
+            <strong>要主動幫客人解決問題。</strong>若客人詢問的商品沒有聽過，則可詢問客人功用、在哪裡看到的，並幫客人提替代方案。<strong>切勿跟客人說「沒有這個商品」就讓客人回去。</strong>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- 了解客人 -->
+        <div class="sub-section">
+          <span class="sub-title" style="background:#5d4037;">👤 了解客人屬性</span>
+          <ul class="items">
+            <li>了解客人的屬性及偏好的產品。</li>
+            <li>對客人進行<strong>客製化的服務和產品推薦</strong>。</li>
+            <li>提供客人更多<strong>預期外貼心的服務</strong>，給客人驚喜，提供讓客人印象深刻的服務。</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ──────── STEP 2 擴大需求 ──────── -->
+  <div class="step-block c2">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-icon">📦</div>
+        <div class="step-label">
+          <div class="num">STEP 02</div>
+          <div class="title">擴大需求</div>
+        </div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#e65100;">🔗 主要需求的延伸</span>
+          <ul class="items">
+            <li>根據所提出的解決方案，試著提出<strong>更高等級的商品</strong>，了解客人的反應。</li>
+            <li>根據客戶所需的產品，<strong>幫忙思考是否有連帶相關產品</strong>需要一起購買。</li>
+            <li>幫顧客構思是否還有其他相關產品可以介紹，<strong>幫客人多想一步，就是展現服務價值的地方</strong>。</li>
+            <li>持續加強自己對商品的<strong>專業知識</strong>，才能提供更優質專業的服務給客人。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#bf360c;">⏳ 客戶等候時的介紹機會</span>
+          <ul class="items">
+            <li>客戶等候時可<strong>主動介紹新產品、3F 佛桌區、藝文館商品</strong>。</li>
+            <li>根據客戶屬性（有買沉香相關商品，或高單價產品的客人），可以帶客人到<strong>藝文館</strong>參觀等候（請參考藝文館執行規則）。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#d84315;">🏢 各樓層商品介紹</span>
+          <div class="blue-box">
+            <strong>根據門市海報主動介紹藝文館的活動或課程，閒聊時可介紹其他樓面商品：</strong><br>
+            📍 <strong>77 號二樓</strong>：音樂系列、衣物系列、密宗區<br>
+            📍 <strong>77 號三樓</strong>：佛桌佛堂佈置擺設<br>
+            📍 <strong>藝文館</strong>：沉香、台灣藝術家銅雕佛像系列、各式活動和課程
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#e64a19;">📣 主動告知公司各項服務</span>
+          <ul class="items">
+            <li>主動跟客人提起公司所提供的各項服務，<strong>觀察客人的反應，建立自己的判斷標準和進攻策略</strong>。</li>
+            <li>根據客人的性質和需求，主動跟客人介紹公司相關<strong>新產品、公司相關活動</strong>。</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ──────── STEP 3 成交 ──────── -->
+  <div class="step-block c3">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-icon">🤝</div>
+        <div class="step-label">
+          <div class="num">STEP 03</div>
+          <div class="title">成交 <span class="badge">關鍵</span></div>
+        </div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#1b5e20;">✅ 促進成交要點</span>
+          <ul class="items">
+            <li><strong>要能主動要求成交</strong>，不要只是等待。</li>
+            <li>對於<strong>猶豫不決</strong>的客人，用自己的<strong>專業建議</strong>客人做選擇，並讓客人滿意地購買。</li>
+            <li>對產品的熟悉度和專業度，能夠給客人<strong>最專業實用的建議</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#2e7d32;">🛒 結帳前的連帶銷售</span>
+          <ul class="items">
+            <li>要結帳時記得<strong>詢問是否還需要其他東西</strong>。</li>
+            <li>根據客人購買的商品，<strong>幫客人思考是否有連帶相關的商品</strong>可以一起購買。</li>
+          </ul>
+          <div class="green-box">
+            <div class="g-title">💡 連帶銷售思維</div>
+            幫顧客去思考是否有連帶相關產品需要一起購買，幫客人多想一步，就是展現服務價值的地方。例如：買香的客人是否需要香道用品？買念珠的客人是否需要念珠盒？
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ──────── STEP 4 記錄 ──────── -->
+  <div class="step-block c4">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-icon">📋</div>
+        <div class="step-label">
+          <div class="num">STEP 04</div>
+          <div class="title">記錄客戶</div>
+        </div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#0d47a1;">📝 客戶記錄原則</span>
+          <ul class="items">
+            <li>認識自己的顧客，<strong>思考如何增加跟客人間的連結</strong>。</li>
+            <li><strong>記住客人，關心客人的使用狀況</strong>，讓客人感受到被重視、受尊重。</li>
+            <li>培養自己的<strong>主顧客</strong>，讓客人願意再回頭找你購買。</li>
+            <li>填寫<strong>客戶需求 & 偏好表</strong>，記錄客戶狀況及反應客戶的看法。</li>
+            <li>建立<strong>主顧客 CRM 系統</strong>，方便執行客戶管理。</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#1565c0;">🗂 主顧客系統建立</span>
+          <ul class="items">
+            <li>了解客戶的狀況、偏好購買的商品等，<strong>把他建入自己的主顧客名單</strong>中，懂得去創造價值。</li>
+            <li>建立自己的主顧客系統，提供<strong>專屬客製化的服務和產品</strong>。</li>
+            <li>有新產品時，會<strong>主動打電話給適合的客戶</strong>，詢問客戶是否有需要。</li>
+          </ul>
+          <div class="blue-box">
+            <strong>記錄重點：</strong>客戶種類、購買商品、用途或目的、客戶的興趣偏好習性，越詳細越能提供客製化服務。
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ──────── STEP 5 後續經營 ──────── -->
+  <div class="step-block c5">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-icon">🔄</div>
+        <div class="step-label">
+          <div class="num">STEP 05</div>
+          <div class="title">後續相關事宜・持續經營</div>
+        </div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="sub-section">
+          <span class="sub-title" style="background:#4a148c;">🎯 持續思考的問題</span>
+          <ul class="items">
+            <li>思考<strong>什麼樣的原因會讓客人再回頭消費</strong>？什麼樣的原因不會？什麼樣的商品會讓客人回頭消費？</li>
+            <li><strong>關心客人的使用狀況</strong>，詢問購買後的反饋。</li>
+            <li>有新產品、有適合的活動時，<strong>能夠主動告知適合的客人</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="highlight-box" style="margin-top:4px;">
+          <div class="h-title">🌟 長期關係建立的核心</div>
+          和客戶的關係需要花時間長久經營。你越能了解你的客戶，越能解決他的問題，滿足他的需求，他就越信賴你，越感受到你的重視。這才是一個好的關係的建立。
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- ──────── 門市常見問題應對 ──────── -->
+  <div class="step-block c7">
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <div class="step-icon">💬</div>
+        <div class="step-label">
+          <div class="num">附錄</div>
+          <div class="title">門市常見問題應對思考</div>
+        </div>
+        <div class="step-toggle">▾</div>
+      </div>
+      <div class="step-body">
+
+        <div class="blue-box" style="margin-bottom:16px;">
+          以下為門市常遇到的問題情境，請大家共同思考應對之道，持續補充更新。
+        </div>
+
+        <div class="qa-grid">
+          <div class="qa-card">
+            <div class="qa-q">💰 客人說：「能不能算便宜一點」「你們家東西比較貴」</div>
+            <div class="qa-a">
+              強調<strong>商品的價值與品質</strong>，而非只比較價格。<br>
+              說明我們提供的是完整的服務體驗，讓客人感受到「物超所值」。<br>
+              若客人提到別處較便宜，可進一步了解是否品質相同。
+            </div>
+          </div>
+          <div class="qa-card">
+            <div class="qa-q">🙋 客人說：「我要找你們主管」「要求殺價」</div>
+            <div class="qa-a">
+              保持冷靜，<strong>先安撫客人情緒</strong>，了解客人的核心需求。<br>
+              說明公司的定價政策，強調折扣制度已是最優惠價格。<br>
+              如確實需要，請<strong>告知主管</strong>協助處理，切勿自行承諾。
+            </div>
+          </div>
+          <div class="qa-card">
+            <div class="qa-q">😤 與客人起爭執時</div>
+            <div class="qa-a">
+              <strong>第一時間不要爭論對錯</strong>，先聆聽客人的感受與訴求。<br>
+              感謝客人提出意見，說明我們會了解情況後給予回覆。<br>
+              提出具體解決方案，或請主管介入協助處理。
+            </div>
+          </div>
+          <div class="qa-card">
+            <div class="qa-q">🔍 客人質疑：「這是假貨嗎？東西會不會有問題？」</div>
+            <div class="qa-a">
+              <strong>保持自信</strong>，說明公司商品來源的正當性與品質保證。<br>
+              若有商品認證或來源說明，可向客人清楚解釋。<br>
+              誠實面對客人的疑問，切勿迴避，讓客人感受到<strong>誠信與專業</strong>。
+            </div>
+          </div>
+        </div>
+
+        <div class="warn-box" style="margin-top:16px;">
+          <div class="w-title">⚠ 遇到客戶抱怨時的通用原則</div>
+          <strong>①</strong> 感謝客人給予反應 &nbsp;→&nbsp;
+          <strong>②</strong> 告知客人我們要先去了解再給回覆（不需要爭論對錯）&nbsp;→&nbsp;
+          <strong>③</strong> 提出解決方案，告知客人 &nbsp;→&nbsp;
+          <strong>④</strong> 若有進一步的消息，主動回報客人。
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- end flow-wrapper -->
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.step-toggle');
+  const isOpen = body.classList.toggle('open');
+  icon.classList.toggle('open', isOpen);
+}
+function expandAll() {
+  document.querySelectorAll('.step-body').forEach(b => b.classList.add('open'));
+  document.querySelectorAll('.step-toggle').forEach(i => i.classList.add('open'));
+}
+function collapseAll() {
+  document.querySelectorAll('.step-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.step-toggle').forEach(i => i.classList.remove('open'));
+}
+</script>
+</body>
+</html>
